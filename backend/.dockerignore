@@ -1,0 +1,15 @@
+target/
+.idea/
+.mvn/wrapper/maven-wrapper.jar
+mvnw
+mvnw.cmd
+.git/
+.gitignore
+*.log
+Dockerfile
+.dockerignore
+.vscode
+.settings/
+.project
+.classpath
+bin/
