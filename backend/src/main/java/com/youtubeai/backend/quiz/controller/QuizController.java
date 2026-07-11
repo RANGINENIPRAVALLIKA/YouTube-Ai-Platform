@@ -36,7 +36,7 @@ public class QuizController {
     }
 
     @PostMapping("/generate")
-    public ResponseEntity<QuizGenerationResponse> generateQuiz(
+    public ResponseEntity<QuizResponse> generateQuiz(
             @AuthenticationPrincipal CustomUserDetails userDetails,
             @Valid @RequestBody QuizGenerateRequest request
     ) {

@@ -15,7 +15,7 @@ public interface QuizService {
 
     QuizResponse createQuiz(UUID userId, QuizCreateRequest request);
 
-    QuizGenerationResponse generateQuiz(UUID userId, QuizGenerateRequest request);
+    QuizResponse generateQuiz(UUID userId, QuizGenerateRequest request);
 
     Page<QuizResponse> getQuizzes(UUID userId, UUID transcriptId, String query, Pageable pageable);
 

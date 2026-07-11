@@ -18,6 +18,8 @@ public interface BookmarkRepository extends JpaRepository<Bookmark, UUID> {
 
     long countByUserId(UUID userId);
 
+    boolean existsByUserIdAndVideoIdAndTimestampSeconds(UUID userId, UUID videoId, Integer timestampSeconds);
+
     @Query("""
             select bookmark from Bookmark bookmark
             where bookmark.user.id = :userId

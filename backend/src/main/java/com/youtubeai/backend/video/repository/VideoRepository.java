@@ -16,6 +16,8 @@ public interface VideoRepository extends JpaRepository<Video, UUID> {
 
     Optional<Video> findByIdAndUserId(UUID id, UUID userId);
 
+    Optional<Video> findByUserIdAndYoutubeVideoId(UUID userId, String youtubeVideoId);
+
     boolean existsByUserIdAndYoutubeVideoId(UUID userId, String youtubeVideoId);
 
     long countByUserId(UUID userId);

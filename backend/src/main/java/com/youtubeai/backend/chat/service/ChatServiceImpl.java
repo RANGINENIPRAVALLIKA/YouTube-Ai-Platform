@@ -20,9 +20,14 @@ import com.youtubeai.backend.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -68,8 +73,32 @@ public class ChatServiceImpl implements ChatService {
     @Override
     public ChatMessageResponse addMessage(UUID userId, UUID sessionId, ChatMessageCreateRequest request) {
         ChatSession session = findSession(userId, sessionId);
+        
+        // Fetch last 10 messages of history, ordered by createdAt descending
+        Page<ChatMessage> prevMessagesPage = messageRepository.findBySessionIdAndSessionUserId(
+                sessionId, 
+                userId, 
+                PageRequest.of(0, 10, Sort.by(Sort.Direction.DESC, "createdAt"))
+        );
+        
+        // Format them in chronological order
+        List<ChatMessage> chronological = new ArrayList<>(prevMessagesPage.getContent());
+        Collections.reverse(chronological);
+        
+        StringBuilder historyBuilder = new StringBuilder();
+        for (ChatMessage msg : chronological) {
+            historyBuilder.append(msg.getRole().name()).append(": ").append(msg.getContent()).append("\n");
+        }
+        
+        String promptQuestion;
+        if (historyBuilder.length() > 0) {
+            promptQuestion = "Conversation history:\n" + historyBuilder.toString() + "\nUser question:\n" + request.message();
+        } else {
+            promptQuestion = request.message();
+        }
+
         messageRepository.save(chatMapper.toMessage(session, ChatRole.USER, request.message(), null));
-        AIResponse aiResponse = aiService.chat(session.getTranscript().getTranscriptText(), request.message());
+        AIResponse aiResponse = aiService.chat(session.getTranscript().getTranscriptText(), promptQuestion);
         ChatMessage assistantMessage = messageRepository.save(
                 chatMapper.toMessage(session, ChatRole.ASSISTANT, aiResponse.content(), aiResponse.model())
         );

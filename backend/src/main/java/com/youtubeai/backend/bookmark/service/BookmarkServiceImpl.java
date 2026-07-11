@@ -5,6 +5,7 @@ import com.youtubeai.backend.bookmark.dto.BookmarkResponse;
 import com.youtubeai.backend.bookmark.entity.Bookmark;
 import com.youtubeai.backend.bookmark.mapper.BookmarkMapper;
 import com.youtubeai.backend.bookmark.repository.BookmarkRepository;
+import com.youtubeai.backend.exception.ConflictException;
 import com.youtubeai.backend.exception.ResourceNotFoundException;
 import com.youtubeai.backend.summary.entity.Summary;
 import com.youtubeai.backend.summary.repository.SummaryRepository;
@@ -39,6 +40,9 @@ public class BookmarkServiceImpl implements BookmarkService {
         User user = userRepository.findById(userId).orElseThrow(() -> new ResourceNotFoundException("User not found"));
         Video video = videoRepository.findByIdAndUserId(request.videoId(), userId)
                 .orElseThrow(() -> new ResourceNotFoundException("Video not found"));
+        if (bookmarkRepository.existsByUserIdAndVideoIdAndTimestampSeconds(userId, video.getId(), request.timestampSeconds())) {
+            throw new ConflictException("Bookmark for this timestamp already exists");
+        }
         Transcript transcript = request.transcriptId() == null ? null : transcriptRepository.findByIdAndVideoUserId(request.transcriptId(), userId)
                 .orElseThrow(() -> new ResourceNotFoundException("Transcript not found"));
         Summary summary = request.summaryId() == null ? null : summaryRepository.findByIdAndTranscriptVideoUserId(request.summaryId(), userId)

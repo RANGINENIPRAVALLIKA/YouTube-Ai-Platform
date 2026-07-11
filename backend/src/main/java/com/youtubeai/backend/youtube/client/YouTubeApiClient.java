@@ -24,6 +24,7 @@ public class YouTubeApiClient implements YouTubeClient {
 
     private final WebClient youTubeWebClient;
     private final YouTubeProperties properties;
+    private final YouTubeTranscriptFetcher transcriptFetcher;
 
     @Override
     public YouTubeVideoMetadata fetchMetadata(String youtubeVideoId) {
@@ -62,29 +63,9 @@ public class YouTubeApiClient implements YouTubeClient {
         );
     }
 
-    /**
-     * TEMPORARY IMPLEMENTATION
-     * Replace with a real transcript API later.
-     */
     @Override
     public YouTubeTranscriptData fetchTranscript(String youtubeVideoId, String language) {
-
-        String transcript = """
-                Welcome to YouTube AI Platform.
-
-                This is a temporary transcript used during development.
-
-                This transcript allows the Transcript module,
-                AI Chat, Summary, Translation, Highlights,
-                Bookmarks and other features to be tested
-                without depending on YouTube transcript availability.
-                """;
-
-        return new YouTubeTranscriptData(
-                youtubeVideoId,
-                language,
-                transcript
-        );
+        return transcriptFetcher.fetch(youtubeVideoId, language);
     }
 
     private String thumbnailUrl(YouTubeVideosResponse.Thumbnails thumbnails) {

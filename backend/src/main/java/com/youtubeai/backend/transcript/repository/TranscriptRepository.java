@@ -1,6 +1,8 @@
 package com.youtubeai.backend.transcript.repository;
 
 import com.youtubeai.backend.transcript.entity.Transcript;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
@@ -15,4 +17,6 @@ public interface TranscriptRepository extends JpaRepository<Transcript, UUID> {
     boolean existsByVideoId(UUID videoId);
 
     long countByVideoUserId(UUID userId);
+
+    Page<Transcript> findByVideo_UserId(UUID userId, Pageable pageable);
 }
