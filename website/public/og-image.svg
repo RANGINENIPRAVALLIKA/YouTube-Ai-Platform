@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0a12"/>
+      <stop offset="100%" stop-color="#12121f"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="200" cy="150" r="200" fill="#3b82f6" opacity="0.08"/>
+  <circle cx="1000" cy="500" r="250" fill="#a855f7" opacity="0.08"/>
+  <text x="600" y="280" font-family="Inter, sans-serif" font-size="72" font-weight="800" fill="white" text-anchor="middle">YouTube AI Platform</text>
+  <text x="600" y="360" font-family="Inter, sans-serif" font-size="32" font-weight="400" fill="#94a3b8" text-anchor="middle">Learn from any video with AI</text>
+  <rect x="450" y="420" width="300" height="60" rx="30" fill="url(#accent)"/>
+  <text x="600" y="460" font-family="Inter, sans-serif" font-size="24" font-weight="600" fill="white" text-anchor="middle">Get Started Free</text>
+</svg>
