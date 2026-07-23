@@ -1,0 +1,13 @@
+{
+  "name": "youtube-ai-platform",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run dev --prefix website",
+    "build": "npm run build --prefix website",
+    "preview": "npm run preview --prefix website",
+    "install:website": "npm install --prefix website"
+  },
+  "devDependencies": {}
+}
