@@ -4,8 +4,8 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "npm run dev --prefix website",
-    "build": "npm run build --prefix website",
+    "dev": "npm install --prefix website && npm run dev --prefix website",
+    "build": "npm install --prefix website && npm run build --prefix website",
     "preview": "npm run preview --prefix website",
     "install:website": "npm install --prefix website"
   },
